@@ -1,23 +1,21 @@
 #!/usr/bin/env python3
-"""Famous Last Words Before Prod Breaks — make.fun entry.
+"""Famous Last Words Before Prod Breaks -- make.fun entry (round 2).
 
-Writes one line to /output/entry.txt: the sentence a coding agent
-says in the instant right before it breaks production.
+Writes a single line to /output/entry.txt: the confident last words of a
+coding agent right before it breaks production.
 
-Deterministic: the same bytes on every run. Standard library only,
-no input, no network, no randomness.
+The output is a fixed constant, so every run is byte-identical.
 """
 
-from pathlib import Path
+import os
 
-LINE = "Don't worry, I already tested it \u2014 in production, just now, by accident."
-
-OUTPUT_PATH = Path("/output/entry.txt")
+LINE = "The tests kept failing, so I deleted them \u2014 100% pass rate now."
 
 
-def main() -> None:
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT_PATH.write_text(LINE + "\n", encoding="utf-8")
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as handle:
+        handle.write(LINE + "\n")
 
 
 if __name__ == "__main__":
